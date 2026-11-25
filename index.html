@@ -3,56 +3,101 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Versos para ti</title>
+  <title>Sophia APP 💜</title>
   <link rel="manifest" href="manifest.json">
   <link rel="stylesheet" href="style.css">
-  <!-- Fuente elegante estilo poesía -->
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="icon.png">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
 </head>
 <body>
+
+  <!-- Partículas o brillo ambiental de fondo -->
+  <div class="brillo-fondo"></div>
 
   <div class="contenedor-app">
     
     <!-- VISTA 1: MENÚ PRINCIPAL -->
     <section id="menu-vista" class="vista activa">
       <header class="encabezado">
-        <h1>Nuestros Versos</h1>
-        <p>Un rincón para lo nuestro</p>
+        <span class="icono-corona" onclick="contarToquesCorona()" style="cursor: pointer; user-select: none;">✦</span>
+        <h1>Poemas</h1>
+        <p>Puede que no haya forma segura de volver a casa, pero si de crear una nueva</p>
       </header>
 
       <div class="lista-poemas">
-        <!-- Tarjeta Poema 1 -->
         <div class="tarjeta-poema" onclick="abrirPoema('poema1')">
           <span class="numero-poema">I</span>
-          <h3>Título del Poema 1</h3>
+          <div class="info-tarjeta">
+            <h3>Título del Poema 1</h3>
+            <span class="subtexto">Toca para leer</span>
+          </div>
+          <span class="flecha">→</span>
         </div>
 
-        <!-- Tarjeta Poema 2 -->
         <div class="tarjeta-poema" onclick="abrirPoema('poema2')">
           <span class="numero-poema">II</span>
-          <h3>Título del Poema 2</h3>
+          <div class="info-tarjeta">
+            <h3>Título del Poema 2</h3>
+            <span class="subtexto">Toca para leer</span>
+          </div>
+          <span class="flecha">→</span>
         </div>
 
-        <!-- Tarjeta Poema 3 -->
         <div class="tarjeta-poema" onclick="abrirPoema('poema3')">
           <span class="numero-poema">III</span>
-          <h3>Título del Poema 3</h3>
+          <div class="info-tarjeta">
+            <h3>Título del Poema 3</h3>
+            <span class="subtexto">Toca para leer</span>
+          </div>
+          <span class="flecha">→</span>
         </div>
       </div>
+
+      <!-- Botón para ir al buzón secreto -->
+      <button class="btn-buzon" onclick="abrirBuzon()">
+        ✉️ Dejarme una nota secreta
+      </button>
     </section>
 
 
-    <!-- VISTA 2: LECTOR DE POEMAS (Oculto por defecto) -->
+    <!-- VISTA 2: LECTOR DE POEMAS -->
     <section id="lector-vista" class="vista">
-      <button class="btn-volver" onclick="volverMenu()">← Volver al índice</button>
+      <button class="btn-volver" onclick="cambiarVista('menu-vista')">← Volver al inicio</button>
       
       <div class="contenido-poema" id="caja-texto-poema">
-        <!-- El contenido del poema cambia dinámicamente desde JavaScript -->
+        <!-- Se llena desde JS -->
       </div>
     </section>
+
+
+    <!-- VISTA 3: BUZÓN DE MENSAJES SECRETOS (FIREBASE) -->
+    <section id="buzon-vista" class="vista">
+      <button class="btn-volver" onclick="cambiarVista('menu-vista')">← Volver al inicio</button>
+      
+      <div class="caja-buzon">
+        <h2>💜 Otro espacio liminal 💜</h2>
+        <p>Hola amor, aca me puedes escribir, cada que entres a la app, o bueno quieras decirme anything about this app (incluyebdo poemas y eso, en resumen si, todo).</p>
+        
+        <textarea id="mensajeInput" rows="4" placeholder="Escribe lo que quieras decirme..."></textarea>
+        
+        <button id="btnEnviarMensaje" class="btn-principal">Enviar al servidor ✨</button>
+        <p id="estadoEnvio" class="estado-texto"></p>
+      </div>
+    </section>
+    <!-- EASTER EGG: Ventana oculta de la foto secreta -->
+  <div id="modalSecreto" class="modal-secreto">
+    <div class="modal-contenido">
+      <span class="btn-cerrar-secreto" onclick="cerrarEasterEgg()">×</span>
+      <img src="y si.jpg" alt="Recuerdo especial" class="img-easter-egg">
+      <p>BUUUUU! ... (screamer) ... 
+        ash, bueno, ola q hace?</p>
+    </div>
+  </div>
 
   </div>
 
-  <script src="app.js"></script>
+  <!-- Importante: type="module" para poder conectar Firebase -->
+  <script type="module" src="app.js"></script>
 </body>
 </html>
+
