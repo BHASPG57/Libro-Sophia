@@ -1,0 +1,134 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: #0b0b0d;
+  color: #dcdcdc;
+  font-family: 'Playfair Display', serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.contenedor-app {
+  width: 100%;
+  max-width: 420px;
+  background: #141417;
+  border: 1px solid #222228;
+  border-radius: 16px;
+  padding: 25px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+  min-height: 500px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Control de vistas (Menú / Poema) */
+.vista {
+  display: none;
+  animation: fadeIn 0.6s ease-in-out;
+}
+
+.vista.activa {
+  display: block;
+}
+
+/* Estilos del Menú */
+.encabezado {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.encabezado h1 {
+  font-size: 1.8rem;
+  color: #f3f3f3;
+  margin-bottom: 5px;
+}
+
+.encabezado p {
+  font-size: 0.9rem;
+  color: #888;
+  font-style: italic;
+}
+
+.lista-poemas {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.tarjeta-poema {
+  background: #1c1c21;
+  border: 1px solid #2a2a33;
+  padding: 16px 20px;
+  border-radius: 10px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  transition: all 0.3s ease;
+}
+
+.tarjeta-poema:hover {
+  background: #25252c;
+  border-color: #4a4a5e;
+  transform: translateY(-2px);
+}
+
+.numero-poema {
+  font-size: 1.1rem;
+  color: #8c7ae6;
+  font-weight: bold;
+}
+
+.tarjeta-poema h3 {
+  font-size: 1.1rem;
+  color: #e5e5e5;
+  font-weight: normal;
+}
+
+/* Estilos del Lector de Poemas */
+.btn-volver {
+  background: none;
+  border: none;
+  color: #8c7ae6;
+  font-family: 'Playfair Display', serif;
+  font-size: 0.95rem;
+  cursor: pointer;
+  margin-bottom: 25px;
+  transition: opacity 0.2s;
+}
+
+.btn-volver:hover {
+  opacity: 0.8;
+}
+
+.contenido-poema {
+  text-align: center;
+  padding: 10px;
+}
+
+.contenido-poema h2 {
+  font-size: 1.5rem;
+  margin-bottom: 20px;
+  color: #f3f3f3;
+}
+
+.contenido-poema p {
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: #cccccc;
+  white-space: pre-line; /* Respeta los saltos de línea de tus poemas */
+  font-style: italic;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}

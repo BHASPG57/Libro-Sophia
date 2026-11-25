@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Versos para ti</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+  <!-- Fuente elegante estilo poesía -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div class="contenedor-app">
+    
+    <!-- VISTA 1: MENÚ PRINCIPAL -->
+    <section id="menu-vista" class="vista activa">
+      <header class="encabezado">
+        <h1>Nuestros Versos</h1>
+        <p>Un rincón para lo nuestro</p>
+      </header>
+
+      <div class="lista-poemas">
+        <!-- Tarjeta Poema 1 -->
+        <div class="tarjeta-poema" onclick="abrirPoema('poema1')">
+          <span class="numero-poema">I</span>
+          <h3>Título del Poema 1</h3>
+        </div>
+
+        <!-- Tarjeta Poema 2 -->
+        <div class="tarjeta-poema" onclick="abrirPoema('poema2')">
+          <span class="numero-poema">II</span>
+          <h3>Título del Poema 2</h3>
+        </div>
+
+        <!-- Tarjeta Poema 3 -->
+        <div class="tarjeta-poema" onclick="abrirPoema('poema3')">
+          <span class="numero-poema">III</span>
+          <h3>Título del Poema 3</h3>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- VISTA 2: LECTOR DE POEMAS (Oculto por defecto) -->
+    <section id="lector-vista" class="vista">
+      <button class="btn-volver" onclick="volverMenu()">← Volver al índice</button>
+      
+      <div class="contenido-poema" id="caja-texto-poema">
+        <!-- El contenido del poema cambia dinámicamente desde JavaScript -->
+      </div>
+    </section>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
